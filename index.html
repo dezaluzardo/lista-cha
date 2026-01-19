@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista Chá de Panela Andreza & Richard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🍳</div>
+    <h1>Lista Chá de Panela</h1>
+    <h2>Andreza & Richard</h2>
+    <p class="subtitle">Escolha um presente com carinho 💍</p>
+</header>
+
+<main>
+    <ul id="lista-presentes"></ul>
+</main>
+
+<footer>
+    <p>Com amor, Andreza & Richard 🤍</p>
+</footer>
+
+<script>
+const itens = [
+    { nome: "Taças Vinho", img: "imagens/taca-de-vinho.jpg.jpeg" },
+    { nome: "Porta Frios", img: "imagens/porta-frios.jpg.jpeg" },
+    { nome: "Frigideira", img: "imagens/frigideira.jpg.jpeg" },
+    { nome: "Jogo Talheres Tramontina", img: "imagens/talheres.jpg.jpeg" },
+    { nome: "Organizador de Talheres", img: "imagens/organizador.jpg.jpeg" },
+    { nome: "Toalha de banho/rosto", img: "imagens/toalha.jpg.jpeg" },
+    { nome: "Jogo de cama Queen", img: "imagens/jogo-cama.jpg.jpeg" },
+    { nome: "Jogo de Facas Tramontina", img: "imagens/facas.jpg.jpeg" },
+    { nome: "Panela de Pressão", img: "imagens/panela-pressao.jpg.jpeg" },
+    { nome: "Jogo de Sobremesas", img: "imagens/sobremesa.jpg.jpeg" },
+    { nome: "Varal de Chão", img: "imagens/varal.jpg.jpeg" },
+    { nome: "Ferro de Passar", img: "imagens/ferro.jpg.jpeg" },
+    { nome: "Chaleira Elétrica", img: "imagens/chaleira.jpg.jpeg" },
+    { nome: "Aspirador de Pó", img: "imagens/aspirador.jpeg" },
+    { nome: "Forno Elétrico", img: "imagens/forno.jpg.jpeg" },
+    { nome: "Ventilador", img: "imagens/ventilador.jpg.jpeg" },
+    { nome: "Liquidificador 220v", img: "imagens/liquidificador.jpg.jpeg" },
+    { nome: "Batedeira 220v", img: "imagens/batedeira.jpg.jpeg" },
+    { nome: "Sanduicheira", img: "imagens/sanduicheira.jpg.jpeg" },
+    { nome: "Tábua de Carne", img: "imagens/tabua-carne.jpg.jpeg" },
+    { nome: "Boleira", img: "imagens/boleira.jpg.jpeg" },
+    { nome: "Escorredor de Louça", img: "imagens/escorredor.jpg.jpeg" },
+    { nome: "Forma de Bolo", img: "imagens/forma-bolo.jpg.jpeg" },
+    { nome: "Forma de Pudim", img: "imagens/forma-pudim.jpg.jpeg" },
+    { nome: "Balde Dobrável", img: "imagens/balde.jpg.jpeg" },
+    { nome: "Vassoura/Pá/Rodo", img: "imagens/vassoura-pa.jpg.jpeg" },
+    { nome: "Escorredor de Massa", img: "imagens/escorredor-massa.jpg.jpeg" },
+    { nome: "Cesto de Rroupa", img: "imagens/cesto.jpg.jpeg" },
+    { nome: "Jarra de Suco", img: "imagens/jarra.jpg.jpeg" },
+    { nome: "Forma de Pizza", img: "imagens/forma-pizza.jpeg" },
+    { nome: "Tábua de Passar Roupa", img: "imagens/tabua-passar.jpg.jpeg" },
+    { nome: "Utensílios Cozinha Silicone", img: "imagens/silicone.jpg.jpeg" },
+    { nome: "Escumadeira", img: "imagens/escumadeira.jpg.jpeg" },
+    { nome: "Saca Rolha", img: "imagens/rolha.jpg.jpeg" },
+    { nome: "Cortador Pizza", img: "imagens/cortador-pizza.jpg.jpeg" },
+    { nome: "Pegador Massa", img: "imagens/pegador.jpg.jpeg" },
+    { nome: "Concha de Feijão", img: "imagens/concha.jpg.jpeg" },
+    { nome: "Medidor", img: "imagens/medidor.jpg.jpeg" }
+
+
+];
+
+const itensMultiplos = [
+    "Jogo de cama queen",
+    "Toalha de banho e rosto"
+];
+
+const lista = document.getElementById("lista-presentes");
+
+itens.forEach(item => {
+    const li = document.createElement("li");
+    li.className = "item";
+
+    const listaNomes = document.createElement("div");
+    listaNomes.className = "lista-nomes";
+
+    li.innerHTML = `
+        <img src="${item.img}" alt="${item.nome}" class="item-img">
+        <span class="item-nome">${item.nome}</span>
+        <input type="text" placeholder="Seu nome">
+        <button>Selecionar</button>
+    `;
+
+    li.appendChild(listaNomes);
+
+    const button = li.querySelector("button");
+    const input = li.querySelector("input");
+
+    button.addEventListener("click", () => {
+        if (input.value.trim() === "") {
+            alert("Por favor, informe seu nome 😊");
+            return;
+        }
+
+        if (itensMultiplos.includes(item.nome)) {
+            const nome = document.createElement("p");
+            nome.textContent = "✔ " + input.value;
+            listaNomes.appendChild(nome);
+            input.value = "";
+        } else {
+            li.classList.add("escolhido");
+            button.disabled = true;
+            input.disabled = true;
+            button.innerText = "Escolhido";
+
+            const nome = document.createElement("p");
+            nome.textContent = "✔ " + input.value;
+            listaNomes.appendChild(nome);
+        }
+    });
+
+    lista.appendChild(li);
+});
+</script>
+
+</body>
+</html>
